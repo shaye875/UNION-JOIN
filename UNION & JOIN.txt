@@ -1,0 +1,34 @@
+1.SELECT lecturername from lecturers
+UNION ALL
+SELECT lecturername FROM lecturers_new;
+19
+2.SELECT lecturername from lecturers
+UNION 
+SELECT lecturername FROM lecturers_new;
+18
+2.SELECT FullName FROM students
+UNION
+SELECT FullName from students_new;
+3.SELECT coursename from courses
+UNION
+SELECT coursename FROM courses_new;
+4.SELECT students.FullName,classes.Class,courses.CourseName
+from students
+INNER JOIN classes
+on students.ClassId  = classes.Id
+INNER JOIN courses
+on classes.CourseId = courses.Id;
+5.SELECT lecturers.LecturerName
+from studi_hours
+RIGHT JOIN lecturers
+on studi_hours.MorningLecturerId = lecturers.Id
+or  studi_hours.AfternoonLecturerId = lecturers.id
+WHERE studi_hours.MorningLecturerId is NULL AND studi_hours.AfternoonLecturerId
+is NULL;
+6.SELECT courses.CourseName
+FROM students
+LEFT JOIN classes
+on students.ClassId = classes.id
+RIGHT JOIN courses
+on classes.CourseId = courses.Id
+WHERE classes.Class is NULL;
